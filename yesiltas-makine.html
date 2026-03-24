@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yeşiltaş Makine | Endüstriyel Üretimde Güçlü Çözümler</title>
+<meta name="description" content="CNC İşleme, Kaynak, Lazer Kesim ve Mekanik Tasarım hizmetleri. Endüstriyel üretimde güvenilir çözüm ortağınız.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a8a4a;
+    --green-light: #22a85a;
+    --green-dark: #0f5c30;
+    --green-glow: rgba(26,138,74,0.3);
+    --black: #0a0a0a;
+    --dark: #111411;
+    --dark2: #181f1a;
+    --dark3: #1e2720;
+    --steel: #8a9e92;
+    --steel-light: #b8ccc0;
+    --white: #f4f7f5;
+    --border: rgba(26,138,74,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── TOPBAR ─── */
+  .topbar {
+    background: #070d08;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: var(--steel);
+    letter-spacing: 0.03em;
+  }
+  .topbar a { color: var(--steel); text-decoration: none; margin-right: 28px; transition: color 0.2s; }
+  .topbar a:hover { color: var(--green-light); }
+  .topbar-right { color: var(--green-light); font-weight: 500; }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    transition: all 0.3s;
+  }
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    line-height: 1;
+  }
+  .logo span:first-child { color: var(--white); }
+  .logo span:last-child { color: var(--green-light); }
+  .logo small {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 400;
+    color: var(--steel);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--steel-light);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--white); background: rgba(26,138,74,0.1); }
+  .nav-links a.active { color: var(--green-light); }
+
+  .btn-teklif {
+    background: var(--green);
+    color: #fff !important;
+    padding: 10px 22px !important;
+    border-radius: 5px !important;
+    font-weight: 600 !important;
+    font-size: 13.5px !important;
+    border: 1px solid var(--green-light);
+    transition: all 0.25s !important;
+    box-shadow: 0 0 20px var(--green-glow);
+  }
+  .btn-teklif:hover { background: var(--green-light) !important; box-shadow: 0 0 35px var(--green-glow) !important; transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 25px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 640px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(105deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.25) 100%),
+      url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1800&q=85') center/cover no-repeat;
+    animation: heroZoom 18s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, transparent 70%);
+  }
+
+  /* grid lines decoration */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(26,138,74,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,138,74,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    padding: 0 60px;
+    animation: heroIn 1s ease both;
+  }
+  @keyframes heroIn { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(26,138,74,0.15);
+    border: 1px solid var(--green);
+    color: var(--green-light);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--green-light); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1; box-shadow: 0 0 0 0 var(--green-glow);} 50%{opacity:.7; box-shadow: 0 0 0 6px transparent;} }
+
+  .hero-content h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(44px, 6vw, 76px);
+    font-weight: 800;
+    line-height: 1.0;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin-bottom: 10px;
+  }
+  .hero-content h1 .accent { color: var(--green-light); }
+
+  .hero-content p {
+    font-size: clamp(15px, 1.6vw, 18px);
+    color: rgba(255,255,255,0.72);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 18px 0 36px;
+  }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--green);
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    border: 1px solid var(--green-light);
+    box-shadow: 0 0 30px var(--green-glow);
+    transition: all 0.25s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: var(--green-light); box-shadow: 0 0 50px var(--green-glow); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    border: 1px solid rgba(255,255,255,0.35);
+    transition: all 0.25s;
+    letter-spacing: 0.02em;
+  }
+  .btn-outline:hover { border-color: var(--green-light); color: var(--green-light); background: rgba(26,138,74,0.08); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 50px;
+    right: 60px;
+    z-index: 2;
+    display: flex;
+    gap: 40px;
+  }
+  .hero-stat {
+    text-align: center;
+    animation: heroIn 1.2s ease both;
+  }
+  .hero-stat strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--green-light);
+    line-height: 1;
+  }
+  .hero-stat span { font-size: 12px; color: var(--steel); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--steel);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll::after { content: ''; width: 1px; height: 40px; background: linear-gradient(to bottom, var(--green-light), transparent); }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(8px);} }
+
+  /* ─── SECTIONS COMMON ─── */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--steel);
+    font-weight: 300;
+    margin-top: 10px;
+    max-width: 560px;
+  }
+
+  /* ─── HIZMETLER ─── */
+  #hizmetler { background: var(--dark2); }
+  .hizmetler-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; flex-wrap: wrap; gap: 20px; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+  @media(max-width:900px) { .services-grid { grid-template-columns: repeat(2,1fr); } }
+  @media(max-width:560px) { .services-grid { grid-template-columns: 1fr; } }
+
+  .service-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    cursor: pointer;
+    background: var(--dark3);
+  }
+  .service-card:nth-child(1) { background-image: url('https://images.unsplash.com/photo-1565034369726-3fb5d795c6e3?w=600&q=80'); background-size:cover; background-position:center; }
+  .service-card:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1562408590-e32931084e23?w=600&q=80'); background-size:cover; background-position:center; }
+  .service-card:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=600&q=80'); background-size:cover; background-position:center; }
+  .service-card:nth-child(4) { background-image: url('https://images.unsplash.com/photo-1581090700227-1e37b190418e?w=600&q=80'); background-size:cover; background-position:center; }
+  .service-card:nth-child(5) { background-image: url('https://images.unsplash.com/photo-1611117775350-ac3950990985?w=600&q=80'); background-size:cover; background-position:center; }
+  .service-card:nth-child(6) { background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80'); background-size:cover; background-position:center; }
+  .service-card:nth-child(7) { background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80'); background-size:cover; background-position:center; }
+  .service-card:nth-child(8) { background-image: url('https://images.unsplash.com/photo-1579547945413-497e1b99dac0?w=600&q=80'); background-size:cover; background-position:center; }
+  .service-card:nth-child(9) { background-image: url('https://images.unsplash.com/photo-1601065417025-c3de7e48edb2?w=600&q=80'); background-size:cover; background-position:center; }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.1) 100%);
+    transition: all 0.4s;
+  }
+  .service-card:hover::before { background: linear-gradient(to top, rgba(0,80,35,0.88) 0%, rgba(0,60,25,0.6) 55%, rgba(0,0,0,0.2) 100%); }
+
+  .service-card-body {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 24px 24px;
+    transform: translateY(0);
+    transition: all 0.4s;
+  }
+  .service-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    color: var(--green-light);
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .service-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 10px;
+  }
+  .service-card p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.4s;
+  }
+  .service-card:hover p { max-height: 80px; opacity: 1; margin-bottom: 14px; }
+
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--green-light);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: all 0.4s;
+  }
+  .service-card:hover .service-link { opacity: 1; transform: translateY(0); }
+  .service-link::after { content: '→'; transition: transform 0.2s; }
+  .service-link:hover::after { transform: translateX(4px); }
+
+  /* ─── CTA BAND ─── */
+  #cta-band {
+    padding: 90px 60px;
+    background: linear-gradient(120deg, #0a1a0f 0%, #0f2818 40%, #0a1a0f 100%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  #cta-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 100%, rgba(26,138,74,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .cta-content h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.0;
+    margin-bottom: 18px;
+  }
+  .cta-content p { font-size: 17px; color: rgba(255,255,255,0.65); font-weight: 300; margin-bottom: 36px; line-height: 1.7; }
+
+  /* ─── ABOUT / NEDEN BIZ ─── */
+  #neden { background: var(--black); }
+  .neden-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  @media(max-width:900px) { .neden-grid { grid-template-columns: 1fr; } }
+
+  .neden-visual {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+  .neden-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .neden-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(26,138,74,0.2) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .neden-badge-overlay {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    background: rgba(0,0,0,0.85);
+    border: 1px solid var(--green);
+    border-radius: 8px;
+    padding: 16px 22px;
+    backdrop-filter: blur(8px);
+  }
+  .neden-badge-overlay strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--green-light);
+    line-height: 1;
+  }
+  .neden-badge-overlay span { font-size: 12px; color: var(--steel); }
+
+  .neden-items { display: flex; flex-direction: column; gap: 28px; margin-top: 36px; }
+  .neden-item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: all 0.3s;
+    background: rgba(26,138,74,0.03);
+  }
+  .neden-item:hover { border-color: var(--green); background: rgba(26,138,74,0.07); transform: translateX(4px); }
+  .neden-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(26,138,74,0.15);
+    border: 1px solid var(--green);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .neden-item h4 { font-size: 16px; font-weight: 600; margin-bottom: 5px; }
+  .neden-item p { font-size: 14px; color: var(--steel); line-height: 1.6; }
+
+  /* ─── REFERANSLAR ─── */
+  #referanslar { background: var(--dark2); }
+  .ref-header { text-align: center; margin-bottom: 60px; }
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  @media(max-width:900px) { .ref-grid { grid-template-columns: repeat(3,1fr); } }
+  @media(max-width:560px) { .ref-grid { grid-template-columns: repeat(2,1fr); } }
+
+  .ref-card {
+    background: var(--dark3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 28px;
+    filter: grayscale(1) brightness(0.6);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .ref-card:hover { filter: grayscale(0) brightness(1); background: rgba(26,138,74,0.06); }
+  .ref-card span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  /* ─── BLOG ─── */
+  #blog { background: var(--black); }
+  .blog-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 50px; flex-wrap: wrap; gap: 20px; }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media(max-width:900px) { .blog-grid { grid-template-columns: repeat(2,1fr); } }
+  @media(max-width:560px) { .blog-grid { grid-template-columns: 1fr; } }
+
+  .blog-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .blog-card:hover { transform: translateY(-6px); border-color: var(--green); box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(26,138,74,0.1); }
+  .blog-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.85);
+    transition: all 0.4s;
+  }
+  .blog-card:hover .blog-img { filter: brightness(1); }
+  .blog-body { padding: 22px; }
+  .blog-tag {
+    display: inline-block;
+    background: rgba(26,138,74,0.15);
+    color: var(--green-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(26,138,74,0.3);
+  }
+  .blog-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .blog-card:hover h3 { color: var(--green-light); }
+  .blog-card p { font-size: 13.5px; color: var(--steel); line-height: 1.65; margin-bottom: 18px; }
+  .blog-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .blog-read {
+    color: var(--green-light);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  /* ─── TEKLIF AL ─── */
+  #teklif {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+  }
+  .teklif-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  @media(max-width:900px) { .teklif-grid { grid-template-columns: 1fr; } }
+
+  .teklif-info h2 { margin-bottom: 20px; }
+  .teklif-info p { font-size: 16px; color: var(--steel); line-height: 1.75; margin-bottom: 36px; }
+  .teklif-contact-items { display: flex; flex-direction: column; gap: 16px; }
+  .teklif-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 15px;
+    color: var(--steel-light);
+  }
+  .teklif-contact-item .icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(26,138,74,0.12);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  .teklif-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media(max-width:560px) { .form-row { grid-template-columns: 1fr; } }
+
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-group label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel); }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    padding: 12px 16px;
+    outline: none;
+    transition: all 0.25s;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--green);
+    background: rgba(26,138,74,0.07);
+    box-shadow: 0 0 0 3px rgba(26,138,74,0.12);
+  }
+  .form-group select option { background: #1a2a1e; }
+  .form-group textarea { min-height: 120px; }
+
+  .btn-submit {
+    background: var(--green);
+    color: #fff;
+    border: none;
+    padding: 16px 36px;
+    border-radius: 5px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 0 30px var(--green-glow);
+    margin-top: 8px;
+  }
+  .btn-submit:hover { background: var(--green-light); box-shadow: 0 0 50px var(--green-glow); transform: translateY(-2px); }
+
+  /* ─── ILETISIM ─── */
+  #iletisim { background: var(--black); }
+  .iletisim-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; }
+  @media(max-width:900px) { .iletisim-grid { grid-template-columns: 1fr; } }
+
+  .iletisim-info h2 { margin-bottom: 24px; }
+  .map-embed {
+    width: 100%;
+    height: 340px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--dark3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--steel);
+    font-size: 14px;
+    text-align: center;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .map-embed span { font-size: 32px; }
+
+  .contact-items { display: flex; flex-direction: column; gap: 20px; margin-top: 32px; }
+  .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+  .contact-item .icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .contact-item strong { display: block; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-light); margin-bottom: 4px; }
+  .contact-item p { font-size: 15px; color: var(--steel-light); line-height: 1.6; }
+
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    margin-top: 32px;
+    transition: all 0.25s;
+    box-shadow: 0 0 30px rgba(37,211,102,0.3);
+  }
+  .whatsapp-btn:hover { background: #20c95d; transform: translateY(-2px); box-shadow: 0 0 50px rgba(37,211,102,0.4); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #070d08;
+    border-top: 1px solid var(--border);
+    padding: 60px 60px 30px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; margin-bottom: 50px; }
+  @media(max-width:900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media(max-width:560px) { .footer-grid { grid-template-columns: 1fr; } }
+
+  .footer-brand .logo { font-size: 24px; margin-bottom: 16px; display: block; }
+  .footer-brand p { font-size: 14px; color: var(--steel); line-height: 1.7; max-width: 280px; }
+  .footer-social { display: flex; gap: 10px; margin-top: 22px; }
+  .social-link {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--steel);
+    text-decoration: none;
+    font-size: 15px;
+    transition: all 0.25s;
+  }
+  .social-link:hover { border-color: var(--green); color: var(--green-light); background: rgba(26,138,74,0.1); }
+
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .footer-col ul a {
+    color: var(--steel);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .footer-col ul a::before { content: '›'; color: var(--green-light); }
+  .footer-col ul a:hover { color: var(--green-light); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-bottom span { color: var(--green-light); }
+
+  /* ─── WHATSAPP FLOAT ─── */
+  .wa-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 999;
+    width: 54px;
+    height: 54px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none;
+    color: #fff;
+    transition: all 0.3s;
+    animation: floatPop 0.5s ease both 1.5s;
+  }
+  @keyframes floatPop { from{opacity:0;transform:scale(0.5);} to{opacity:1;transform:scale(1);} }
+  .wa-float:hover { transform: scale(1.12); box-shadow: 0 6px 30px rgba(37,211,102,0.6); }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+  /* ─── MOBILE ─── */
+  @media(max-width:768px) {
+    .topbar { display: none; }
+    nav { padding: 0 20px; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: rgba(10,10,10,0.98); padding: 20px; border-bottom: 1px solid var(--border); gap: 4px; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    section { padding: 70px 24px; }
+    .hero-content { padding: 0 24px; }
+    .hero-stats { right: 24px; bottom: 80px; gap: 24px; }
+    .hero-stat strong { font-size: 32px; }
+    footer { padding: 50px 24px 24px; }
+  }
+
+  /* ─── PROCESS STRIP ─── */
+  #process {
+    background: var(--green-dark);
+    padding: 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .process-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  @media(max-width:700px) { .process-strip { grid-template-columns: repeat(2,1fr); } }
+  .process-step {
+    padding: 36px 28px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: background 0.3s;
+  }
+  .process-step:last-child { border-right: none; }
+  .process-step:hover { background: rgba(255,255,255,0.05); }
+  .step-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.15);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .step-text strong { display: block; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 5px; }
+  .step-text p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div>
+    <a href="tel:+905555555555">📞 +90 555 555 55 55</a>
+    <a href="mailto:info@yesiltas.com">✉ info@yesiltas.com</a>
+  </div>
+  <div class="topbar-right">⚙ Hemen Detaylı Bilgi Alın →</div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    <span>YEŞİL</span><span>TAŞ</span>
+    <small>Makine &amp; Mühendislik</small>
+  </a>
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero" class="active">Ana Sayfa</a></li>
+    <li><a href="#hizmetler">Hizmetlerimiz</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#referanslar">Referanslar</a></li>
+    <li><a href="#neden">Hakkımızda</a></li>
+    <li><a href="#iletisim">İletişim</a></li>
+    <li><a href="#teklif" class="btn-teklif">Teklif Al</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Endüstriyel Üretim Çözümleri</div>
+    <h1>
+      Endüstriyel<br>
+      Üretimde<br>
+      <span class="accent">Güçlü Çözümler</span>
+    </h1>
+    <p>CNC işleme, kaynak, lazer kesim ve mekanik tasarım alanlarında sektörün güvenilir çözüm ortağı.</p>
+    <div class="hero-btns">
+      <a href="#teklif" class="btn-primary">Hemen Teklif Al</a>
+      <a href="#hizmetler" class="btn-outline">Hizmetlerimiz</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>15+</strong><span>Yıl Deneyim</span></div>
+    <div class="hero-stat"><strong>200+</strong><span>Tamamlanan Proje</span></div>
+    <div class="hero-stat"><strong>50+</strong><span>Referans Firma</span></div>
+  </div>
+
+  <div class="hero-scroll">Aşağı Kaydır</div>
+</section>
+
+<!-- PROCESS STRIP -->
+<div id="process">
+  <div class="process-strip">
+    <div class="process-step">
+      <span class="step-num">01</span>
+      <div class="step-text">
+        <strong>Teklif Talebi</strong>
+        <p>Projenizi bizimle paylaşın, ihtiyacınızı belirleyelim.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <span class="step-num">02</span>
+      <div class="step-text">
+        <strong>Teknik Analiz</strong>
+        <p>Mühendis ekibimiz teknik fizibilite çalışması yapar.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <span class="step-num">03</span>
+      <div class="step-text">
+        <strong>Üretim</strong>
+        <p>ISO standartlarında, zamanında ve eksiksiz üretim.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <span class="step-num">04</span>
+      <div class="step-text">
+        <strong>Teslimat</strong>
+        <p>Kalite kontrol onaylı teslimat ve satış sonrası destek.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HİZMETLER -->
+<section id="hizmetler">
+  <div class="hizmetler-header reveal">
+    <div>
+      <div class="section-label">Uzmanlık Alanlarımız</div>
+      <h2 class="section-title">Hizmetlerimiz</h2>
+      <p class="section-sub">Endüstriyel üretimin tüm ihtiyaçlarına kapsamlı çözümler sunuyoruz.</p>
+    </div>
+    <a href="#teklif" class="btn-primary" style="flex-shrink:0;">Teklif İste →</a>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-card-body">
+        <div class="service-num">01 — Hizmet</div>
+        <h3>CNC İşleme</h3>
+        <p>Son teknoloji CNC tezgâhlarımızla hassas parça işleme hizmeti sunuyoruz.</p>
+        <a href="#teklif" class="service-link">Detaylı İncele</a>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-body">
+        <div class="service-num">02 — Hizmet</div>
+        <h3>Kaynak ve Montaj</h3>
+        <p>Uzman ekibimizle endüstriyel kaynak ve montaj çözümleri sağlıyoruz.</p>
+        <a href="#teklif" class="service-link">Detaylı İncele</a>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-body">
+        <div class="service-num">03 — Hizmet</div>
+        <h3>Lazer Kesim</h3>
+        <p>Yüksek hassasiyetli lazer kesim teknolojisiyle mükemmel kesim kalitesi.</p>
+        <a href="#teklif" class="service-link">Detaylı İncele</a>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-body">
+        <div class="service-num">04 — Hizmet</div>
+        <h3>Plazma Kesim</h3>
+        <p>Kalın metallerde hızlı ve ekonomik plazma kesim çözümleri.</p>
+        <a href="#teklif" class="service-link">Detaylı İncele</a>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-body">
+        <div class="service-num">05 — Hizmet</div>
+        <h3>Boru Büküm</h3>
+        <p>Çeşitli çap ve kalınlıklarda hassas boru büküm işlemleri yapıyoruz.</p>
+        <a href="#teklif" class="service-link">Detaylı İncele</a>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-body">
+        <div class="service-num">06 — Hizmet</div>
+        <h3>Abkant Büküm</h3>
+        <p>Sac ve profil büküm işlemlerinde geniş kapasiteli çözümler.</p>
+        <a href="#teklif" class="service-link">Detaylı İncele</a>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-body">
+        <div class="service-num">07 — Hizmet</div>
+        <h3>Metal Parça Üretimi</h3>
+        <p>Seri ve tekil metal parça üretiminde komple çözüm sunuyoruz.</p>
+        <a href="#teklif" class="service-link">Detaylı İncele</a>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-body">
+        <div class="service-num">08 — Hizmet</div>
+        <h3>Prototip Üretim</h3>
+        <p>Fikrinizden ürüne hızlı prototip geliştirme ve test hizmetleri.</p>
+        <a href="#teklif" class="service-link">Detaylı İncele</a>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-body">
+        <div class="service-num">09 — Hizmet</div>
+        <h3>Mekanik Tasarım</h3>
+        <p>Deneyimli mühendis ekibimizle özel mekanik tasarım ve danışmanlık.</p>
+        <a href="#teklif" class="service-link">Detaylı İncele</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div id="cta-band">
+  <div class="cta-content reveal">
+    <div class="section-label" style="text-align:center;">Güvenilir Çözüm Ortağınız</div>
+    <h2>Makine Tasarımı ve Üretiminde <span style="color:var(--green-light)">Güçlü</span> Bir Ortak</h2>
+    <p>Yılların deneyimi ve yüksek kaliteli üretim anlayışıyla sektör liderlerinin tercihi olmaya devam ediyoruz. Projenizi bizimle paylaşın.</p>
+    <a href="#teklif" class="btn-primary">Hemen Teklif Al →</a>
+  </div>
+</div>
+
+<!-- NEDEN BİZ -->
+<section id="neden">
+  <div class="neden-grid">
+    <div class="reveal-left">
+      <div class="neden-visual">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=85" alt="Yeşiltaş Makine Üretim" loading="lazy">
+        <div class="neden-badge-overlay">
+          <strong>15+</strong>
+          <span>Yıllık Deneyim</span>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-label">Bizi Tercih Edin</div>
+      <h2 class="section-title">Neden Yeşiltaş<br>Makine?</h2>
+      <p class="section-sub">Kaliteli üretim, zamanında teslimat ve müşteri odaklı yaklaşımımızla fark yaratıyoruz.</p>
+      <div class="neden-items">
+        <div class="neden-item">
+          <div class="neden-icon">⚙</div>
+          <div>
+            <h4>ISO Standartlarında Üretim</h4>
+            <p>Tüm üretim süreçlerimiz uluslararası kalite standartlarına uygun yürütülmektedir.</p>
+          </div>
+        </div>
+        <div class="neden-item">
+          <div class="neden-icon">⏱</div>
+          <div>
+            <h4>Zamanında Teslimat</h4>
+            <p>Sözleşme tarihlerine %98 oranında uyum sağlıyoruz. Üretimde güvenilirlik temel prensibimizdir.</p>
+          </div>
+        </div>
+        <div class="neden-item">
+          <div class="neden-icon">🏭</div>
+          <div>
+            <h4>Modern Tezgâh Parkuru</h4>
+            <p>Güncel CNC, lazer ve diğer üretim ekipmanlarıyla kapasitemizi sürekli artırıyoruz.</p>
+          </div>
+        </div>
+        <div class="neden-item">
+          <div class="neden-icon">🤝</div>
+          <div>
+            <h4>Müşteri Odaklı Yaklaşım</h4>
+            <p>Her projeyi özgün değerlendiriyor, ihtiyaca özel çözümler geliştiriyoruz.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERANSLAR -->
+<section id="referanslar">
+  <div class="ref-header reveal">
+    <div class="section-label" style="text-align:center;">Güven Veren İş Birlikleri</div>
+    <h2 class="section-title" style="text-align:center;">Referanslarımız</h2>
+    <p class="section-sub" style="text-align:center; margin: 10px auto 0;">Bizi tercih eden sektör liderleri.</p>
+  </div>
+  <div class="ref-grid reveal">
+    <div class="ref-card"><span>SCHÜCO</span></div>
+    <div class="ref-card"><span>ALSTOM</span></div>
+    <div class="ref-card"><span>OSCHATZ</span></div>
+    <div class="ref-card"><span>Mercedes-Benz</span></div>
+    <div class="ref-card"><span>LİMAK</span></div>
+    <div class="ref-card"><span>ENERJISA</span></div>
+    <div class="ref-card"><span>BORUSAN</span></div>
+    <div class="ref-card"><span>ÇELSAN</span></div>
+    <div class="ref-card"><span>TÜPRAŞ</span></div>
+    <div class="ref-card"><span>ARÇELIK</span></div>
+    <div class="ref-card"><span>VESTEL</span></div>
+    <div class="ref-card"><span>FORD OTOMOTİV</span></div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="blog-header reveal">
+    <div>
+      <div class="section-label">Bilgi Merkezi</div>
+      <h2 class="section-title">Blog & Makaleler</h2>
+      <p class="section-sub">Endüstriyel üretim ve teknoloji hakkında güncel içerikler.</p>
+    </div>
+    <a href="#" class="btn-outline" style="flex-shrink:0; padding:12px 24px;">Tüm Yazılar →</a>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card reveal">
+      <img class="blog-img" src="https://images.unsplash.com/photo-1565034369726-3fb5d795c6e3?w=600&q=80" alt="CNC İşleme" loading="lazy">
+      <div class="blog-body">
+        <span class="blog-tag">CNC Teknolojisi</span>
+        <h3>CNC İşleme Nedir? Temel Prensipler ve Avantajları</h3>
+        <p>Bilgisayar destekli CNC tezgâhlarının çalışma prensipleri, farklı işleme türleri ve endüstriyel kullanım alanları.</p>
+        <div class="blog-meta">
+          <span>15 Mart 2025</span>
+          <a href="#" class="blog-read">Devamını Oku →</a>
+        </div>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <img class="blog-img" src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=600&q=80" alt="Lazer Kesim" loading="lazy">
+      <div class="blog-body">
+        <span class="blog-tag">Lazer Teknolojisi</span>
+        <h3>Lazer Kesim Teknolojisinin Endüstriyel Avantajları</h3>
+        <p>Geleneksel kesim yöntemlerine kıyasla lazer kesimin sunduğu hassasiyet, hız ve maliyet avantajları.</p>
+        <div class="blog-meta">
+          <span>8 Mart 2025</span>
+          <a href="#" class="blog-read">Devamını Oku →</a>
+        </div>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <img class="blog-img" src="https://images.unsplash.com/photo-1581090700227-1e37b190418e?w=600&q=80" alt="Plazma Kesim" loading="lazy">
+      <div class="blog-body">
+        <span class="blog-tag">Metal İşleme</span>
+        <h3>Plazma Kesim ile Lazer Kesim Arasındaki Farklar</h3>
+        <p>Hangi durumda plazma, hangi durumda lazer kesimi tercih etmelisiniz? Detaylı karşılaştırma.</p>
+        <div class="blog-meta">
+          <span>1 Mart 2025</span>
+          <a href="#" class="blog-read">Devamını Oku →</a>
+        </div>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <img class="blog-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Kalite Kontrol" loading="lazy">
+      <div class="blog-body">
+        <span class="blog-tag">Kalite Yönetimi</span>
+        <h3>Endüstriyel Üretimde Kalite Kontrol Süreçleri</h3>
+        <p>ISO 9001 standartları çerçevesinde uygulanan kalite kontrol prosedürleri ve önemi.</p>
+        <div class="blog-meta">
+          <span>22 Şubat 2025</span>
+          <a href="#" class="blog-read">Devamını Oku →</a>
+        </div>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <img class="blog-img" src="https://images.unsplash.com/photo-1601065417025-c3de7e48edb2?w=600&q=80" alt="Mekanik Tasarım" loading="lazy">
+      <div class="blog-body">
+        <span class="blog-tag">Tasarım</span>
+        <h3>Makine İmalatında Mekanik Tasarım Süreci</h3>
+        <p>Konsept geliştirmeden prototipe kadar profesyonel mekanik tasarım sürecinin aşamaları.</p>
+        <div class="blog-meta">
+          <span>14 Şubat 2025</span>
+          <a href="#" class="blog-read">Devamını Oku →</a>
+        </div>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <img class="blog-img" src="https://images.unsplash.com/photo-1562408590-e32931084e23?w=600&q=80" alt="Boru Büküm" loading="lazy">
+      <div class="blog-body">
+        <span class="blog-tag">Üretim Teknolojisi</span>
+        <h3>Metal İşleme Teknolojilerinde 2025 Trendleri</h3>
+        <p>Otomasyon, yapay zeka destekli CNC ve endüstri 4.0'ın metal işleme sektörüne etkileri.</p>
+        <div class="blog-meta">
+          <span>5 Şubat 2025</span>
+          <a href="#" class="blog-read">Devamını Oku →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEKLİF AL -->
+<section id="teklif">
+  <div class="teklif-grid">
+    <div class="reveal-left">
+      <div class="section-label">Proje Teklifi</div>
+      <h2 class="section-title">Teklif Al</h2>
+      <p>Projenizin detaylarını paylaşın, mühendis ekibimiz en kısa sürede sizinle iletişime geçsin.</p>
+      <div class="teklif-contact-items">
+        <div class="teklif-contact-item">
+          <div class="icon">📞</div>
+          <span>+90 555 555 55 55</span>
+        </div>
+        <div class="teklif-contact-item">
+          <div class="icon">✉</div>
+          <span>info@yesiltas.com</span>
+        </div>
+        <div class="teklif-contact-item">
+          <div class="icon">📍</div>
+          <span>Hastal Mahallesi, Sobiteri Mah. Şehit Tekkiye, Gebze / Kocaeli</span>
+        </div>
+        <div class="teklif-contact-item">
+          <div class="icon">🕐</div>
+          <span>Pzt–Cum: 08:00–18:00 | Cts: 08:00–13:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="teklif-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ad Soyad *</label>
+            <input type="text" placeholder="Adınızı girin">
+          </div>
+          <div class="form-group">
+            <label>Firma Adı</label>
+            <input type="text" placeholder="Firma adınız">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Telefon *</label>
+            <input type="tel" placeholder="+90 5__ ___ __ __">
+          </div>
+          <div class="form-group">
+            <label>E-Posta *</label>
+            <input type="email" placeholder="eposta@adresiniz.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Talep Edilen Hizmet *</label>
+          <select>
+            <option value="" disabled selected>Hizmet seçin...</option>
+            <option>CNC İşleme</option>
+            <option>Kaynak ve Montaj</option>
+            <option>Lazer Kesim</option>
+            <option>Plazma Kesim</option>
+            <option>Boru Büküm</option>
+            <option>Abkant Büküm</option>
+            <option>Metal Parça Üretimi</option>
+            <option>Prototip Üretim</option>
+            <option>Mekanik Tasarım</option>
+            <option>Diğer / Birden Fazla Hizmet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Proje Açıklaması</label>
+          <textarea placeholder="Projeniz hakkında detaylı bilgi verin: malzeme türü, boyutlar, adet, termin tarihi vb."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Dosya Yükle (Teknik Çizim, PDF vb.)</label>
+          <input type="file" accept=".pdf,.dwg,.dxf,.jpg,.png,.zip" multiple>
+        </div>
+        <button class="btn-submit" onclick="alert('Talebiniz alındı! En kısa sürede sizinle iletişime geçeceğiz.')">
+          Teklif Talebini Gönder →
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section id="iletisim">
+  <div class="iletisim-grid">
+    <div class="reveal-left">
+      <div class="section-label">Bize Ulaşın</div>
+      <h2 class="section-title">İletişim</h2>
+      <div class="contact-items">
+        <div class="contact-item">
+          <span class="icon">📞</span>
+          <div>
+            <strong>Telefon</strong>
+            <p>+90 555 555 55 55<br>+90 555 999 33 55</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="icon">✉</span>
+          <div>
+            <strong>E-Posta</strong>
+            <p>info@yesiltas.com<br>satis@yesiltas.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="icon">📍</span>
+          <div>
+            <strong>Adres</strong>
+            <p>Hastal Mah. Şehit Tekkiye Cad. No:60<br>Gebze / Kocaeli / Türkiye</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="icon">🕐</span>
+          <div>
+            <strong>Çalışma Saatleri</strong>
+            <p>Pazartesi – Cuma: 08:00 – 18:00<br>Cumartesi: 08:00 – 13:00</p>
+          </div>
+        </div>
+      </div>
+      <a href="https://wa.me/905555555555" class="whatsapp-btn" target="_blank">
+        <span>💬</span> WhatsApp ile Yazın
+      </a>
+    </div>
+    <div class="reveal">
+      <div class="map-embed">
+        <span>📍</span>
+        <div>
+          <strong style="color:var(--green-light);display:block;margin-bottom:8px;">Yeşiltaş Makine</strong>
+          Gebze / Kocaeli<br>
+          <a href="https://maps.google.com/?q=Gebze+Kocaeli" target="_blank" style="color:var(--green-light);text-decoration:none;margin-top:12px;display:inline-block;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">Google Maps'te Aç →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo"><span>YEŞİL</span><span>TAŞ</span><small>Makine &amp; Mühendislik</small></a>
+      <p>15 yılı aşkın deneyimimizle CNC işleme, kaynak, lazer kesim ve mekanik tasarım alanlarında endüstrinin güvenilir çözüm ortağıyız.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link">f</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">yt</a>
+        <a href="#" class="social-link">ig</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Hızlı Erişim</h4>
+      <ul>
+        <li><a href="#hero">Ana Sayfa</a></li>
+        <li><a href="#hizmetler">Hizmetler</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#referanslar">Referanslar</a></li>
+        <li><a href="#neden">Hakkımızda</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hizmetler</h4>
+      <ul>
+        <li><a href="#teklif">CNC İşleme</a></li>
+        <li><a href="#teklif">Kaynak ve Montaj</a></li>
+        <li><a href="#teklif">Lazer Kesim</a></li>
+        <li><a href="#teklif">Boru Büküm</a></li>
+        <li><a href="#teklif">Mekanik Tasarım</a></li>
+        <li><a href="#teklif">Prototip Üretim</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Blog Yazıları</h4>
+      <ul>
+        <li><a href="#">CNC İşleme Nedir</a></li>
+        <li><a href="#">Lazer Kesim Avantajları</a></li>
+        <li><a href="#">Plazma Kesim</a></li>
+        <li><a href="#">Kalite Kontrol</a></li>
+        <li><a href="#">2025 Trendleri</a></li>
+        <li><a href="#">Mekanik Tasarım</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 <span>Yeşiltaş Makine</span>. Tüm hakları saklıdır.</span>
+    <span>Gebze / Kocaeli / Türkiye</span>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/905555555555" class="wa-float" target="_blank" title="WhatsApp ile yazın">💬</a>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    const links = document.getElementById('navLinks');
+    links.classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal, .reveal-left');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(r => observer.observe(r));
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 80) {
+      nav.style.background = 'rgba(6,6,6,0.99)';
+      nav.style.boxShadow = '0 2px 40px rgba(0,0,0,0.6)';
+    } else {
+      nav.style.background = 'rgba(10,10,10,0.97)';
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+
+  // Staggered reveal for cards
+  document.querySelectorAll('.services-grid .service-card, .blog-grid .blog-card').forEach((card, i) => {
+    card.style.transitionDelay = (i % 3) * 0.1 + 's';
+  });
+</script>
+</body>
+</html>
